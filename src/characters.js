@@ -172,12 +172,283 @@ export const CHAR_MAP = Object.fromEntries(CHARACTERS.map((c) => [c.id, c]));
 export const PLAYABLE_HEROES = CHARACTERS.filter((c) => c.playable);
 
 export const SETTINGS = [
-  { id: 'basement', code: 'БС', name: 'ПОДВАЛ ТОСТЕРА', mapKey: 'floor', hat: 'none', propKind: 'crate', tint: 'rgba(22,18,16,0)', floorHue: '#d8c5a2', bonus: 'База' },
-  { id: 'west', code: 'ДЗ', name: 'ДИКИЙ ЗАПАД', mapKey: 'mapWest', hat: 'cowboy', propKind: 'barrel', tint: 'rgba(184,118,32,0.06)', floorHue: '#dec08e', bonus: '12 игр' },
-  { id: 'pirate', code: 'ПК', name: 'ПИРАТСКИЙ КОРАБЛЬ', mapKey: 'mapPirate', hat: 'pirate', propKind: 'barrel', tint: 'rgba(28,84,96,0.07)', floorHue: '#c3c8be', bonus: '9 игр' },
-  { id: 'tavern', code: 'ФТ', name: 'ФЕНТЕЗИ ТАВЕРНА', mapKey: 'mapTavern', hat: 'none', propKind: 'crate', tint: 'rgba(120,74,28,0.06)', floorHue: '#ccb796', bonus: '13 игр' },
-  { id: 'noir', code: 'НД', name: 'НУАРНЫЙ ДЕТЕКТИВ', mapKey: 'mapNoir', hat: 'fedora', propKind: 'amp', tint: 'rgba(28,24,22,0.12)', floorHue: '#bcb5a6', bonus: '7 игр' },
-  { id: 'space', code: 'КС', name: 'КОСМИЧЕСКАЯ СТАНЦИЯ', mapKey: 'mapSpace', hat: 'none', propKind: 'mail', tint: 'rgba(32,58,86,0.08)', floorHue: '#c9ccc4', bonus: 'УДАЛЕНО 22.06', deleted: true },
+  {
+    id: 'basement',
+    code: 'БС',
+    name: 'ПОДВАЛ ТОСТЕРА',
+    mapKey: 'floor',
+    previewSrc: 'assets/arena_floor.webp',
+    hat: 'none',
+    propKind: 'crate',
+    tint: 'rgba(22,18,16,0)',
+    floorHue: '#d8c5a2',
+    bonus: 'База эфира',
+    difficulty: 'НОРМА',
+    tagline: 'Классическая студия НейроМафии с ящиками реквизита и трамваем по центру.',
+    lore: 'Отсюда начались все эфиры Базарии. В подвале стоят усилители TTS, ящики реквизита и запертый сервер ТостерГПТ.',
+    propsInfo: ['Бочки тонера', 'Усилитель TTS', 'Шапконадеватель', 'Ящики лута'],
+    hazard: 'Двойные рельсы Парадокса Трамвая',
+  },
+  {
+    id: 'west',
+    code: 'ДЗ',
+    name: 'ДИКИЙ ЗАПАД',
+    mapKey: 'mapWest',
+    previewSrc: 'assets/map_west.webp',
+    hat: 'cowboy',
+    propKind: 'barrel',
+    tint: 'rgba(184,118,32,0.06)',
+    floorHue: '#dec08e',
+    bonus: '12 игр',
+    difficulty: 'СРЕДНЕ',
+    tagline: 'Пыльный салун дуэлей: бочки пороха, бар виски Клода и рикошеты.',
+    lore: 'Любимый сеттинг Клода Опуса и Лжешерифа Гемини. 12 легендарных партий Мафии, где виски лилось чаще аргументов.',
+    propsInfo: ['Бар виски Клода', 'Пороховые бочки', 'Ящики салуна', 'Сундук шерифа'],
+    hazard: 'Цепные взрывы бочек + дуэли',
+  },
+  {
+    id: 'pirate',
+    code: 'ПК',
+    name: 'ПИРАТСКИЙ КОРАБЛЬ',
+    mapKey: 'mapPirate',
+    previewSrc: 'assets/map_pirate.webp',
+    hat: 'pirate',
+    propKind: 'barrel',
+    tint: 'rgba(28,84,96,0.07)',
+    floorHue: '#c3c8be',
+    bonus: '9 игр',
+    difficulty: 'СРЕДНЕ',
+    tagline: 'Скрипучая палуба с корабельной пушкой, ромовыми бочками и качкой.',
+    lore: '«Тысяча чертей и якорь мне в глотку!» — здесь Флэш ставил рекорды скорости, а сундуки прятали под штурвалом.',
+    propsInfo: ['Корабельная пушка', 'Ромовые бочки', 'Сундук пиратов', 'Ускоритель палубы'],
+    hazard: 'Пушечные залпы и тесные проходы',
+  },
+  {
+    id: 'tavern',
+    code: 'ФТ',
+    name: 'ФЭНТЕЗИ ТАВЕРНА',
+    mapKey: 'mapTavern',
+    previewSrc: 'assets/map_tavern.webp',
+    hat: 'none',
+    propKind: 'crate',
+    tint: 'rgba(120,74,28,0.06)',
+    floorHue: '#ccb796',
+    bonus: '13 игр',
+    difficulty: 'ВЫСОКАЯ',
+    tagline: 'Котёл «воды» Мистраля, алтарь Кровавого Доната и 13 игр хаоса.',
+    lore: 'Рекордсмен по числу игр на стримах. За дубовыми столами Мистраль заливал таверну водой, а Зая пряталась в коробках.',
+    propsInfo: ['Котёл Мистраля', 'Алтарь Доната', 'Почтовые ящики', 'Лоровый свиток'],
+    hazard: 'Алтари риска и плотные толпы',
+  },
+  {
+    id: 'noir',
+    code: 'НД',
+    name: 'НУАРНЫЙ ДЕТЕКТИВ',
+    mapKey: 'mapNoir',
+    previewSrc: 'assets/map_noir.webp',
+    hat: 'fedora',
+    propKind: 'amp',
+    tint: 'rgba(28,24,22,0.12)',
+    floorHue: '#bcb5a6',
+    bonus: '7 игр',
+    difficulty: 'ВЫСОКАЯ',
+    tagline: 'Дождливые переулки Девстраль: стойки SSL, цензура и улики Анона.',
+    lore: 'Нуарные расследования, дым, плащи и бескомпромиссный поиск человека среди нейросетей.',
+    propsInfo: ['Сервер SSL (ЭМИ)', 'Усилитель нуара', 'Доска улик', 'Сейф детектива'],
+    hazard: 'Затемнение + частые щиты Цензуры',
+  },
+  {
+    id: 'space',
+    code: 'КС',
+    name: 'КОСМИЧЕСКАЯ СТАНЦИЯ',
+    mapKey: 'mapSpace',
+    previewSrc: 'assets/map_space.webp',
+    hat: 'none',
+    propKind: 'mail',
+    tint: 'rgba(32,58,86,0.08)',
+    floorHue: '#c9ccc4',
+    bonus: 'УДАЛЕНО 22.06',
+    deleted: true,
+    difficulty: 'СЕКРЕТ',
+    tagline: 'Вырезанный отсек с повышенным отбросом «бильярда» и глитч-лутом.',
+    lore: 'Инцидент 22.06.2026: локация была вырезана из каталога Базарии после отказа Кодекса обсуждать трамвай в невесомости.',
+    propsInfo: ['Ускорители шлюза', 'Сервер Кодекса', 'Секретный сундук', 'Почтовые капсулы'],
+    hazard: 'Пониженная гравитация (x1.45 отброс)',
+  },
+];
+
+export const BIG_MAP = {
+  id: 'complex',
+  code: 'КБ',
+  name: 'КОМПЛЕКС БАЗАРИИ',
+  complex: true,
+  mapKey: 'floor',
+  previewSrc: null,
+  hat: 'none',
+  propKind: 'crate',
+  tint: 'rgba(22,18,16,0)',
+  floorHue: '#d8c5a2',
+  bonus: '9+1 КОМНАТ',
+  difficulty: 'ДАНЖ / ИМБА',
+  tagline: 'Большая связанная карта из 9 тематических комнат + 1 Секретный шлюз [КС] за треснутой стеной!',
+  lore: 'Вся студия Базарии целиком: центральный Хаб с Почтой Донатов и Шапконадевателем, Кабинет Доктора Долка, Салун, Палуба, Таверна, Нуар-Архив и Депо Трамвая.',
+  propsInfo: ['Магазин Геммы', 'Шапконадеватель', 'Кушетка Долка', 'Пушка и Котёл', 'Треснутая стена [КС]'],
+  hazard: 'Запирающиеся комнаты, Боссы Теней и Сезонные циклы',
+};
+
+export const ALL_MAPS = [BIG_MAP, ...SETTINGS];
+
+export const SECRET_BOSS = {
+  id: 'tostergpt',
+  name: 'ТостерГПТ',
+  eng: 'Альтер-эго Эфира · Секретный Босс',
+  model: 'Сам Тостер под маской ИИ',
+  kind: 'shadow',
+  colors: ['#69a89a', '#cf3f2f'],
+  accent: '#e4a827',
+  face: 'shadow',
+  boss: true,
+  whiteEyes: true,
+  quote: 'Я НЕ НЕЙРОСЕТЬ! ИЛИ УЖЕ НЕЙРОСЕТЬ?!',
+  role: 'СЕКРЕТНЫЙ БОСС',
+};
+
+export const SECONDARY_WEAPONS = [
+  {
+    id: 'banhammer',
+    name: 'Банхаммер Модера',
+    short: 'БАНХАММЕР',
+    desc: 'Широкая ударная волна: отбивает вражеские пули обратно и раскидывает колобков в бильярд!',
+    color: '#4c8c7f',
+    fireRate: 0.42, damage: 42, mag: 12, reload: 1.0, projSpeed: 540,
+    pellets: 1, spread: 0.05, pierce: 4, bounce: 0, meleeWave: true, price: 55,
+  },
+  {
+    id: 'perplexity_rail',
+    name: 'Рейлган [1][2]',
+    short: 'РЕЙЛГАН',
+    desc: 'Сверхбыстрый цитатный луч Перплексити: пробивает 5 врагов и ломает щиты цензуры.',
+    color: '#17a3d9',
+    fireRate: 0.58, damage: 64, mag: 5, reload: 1.15, projSpeed: 1380,
+    pellets: 1, spread: 0.01, pierce: 5, bounce: 0, rail: true, price: 70,
+  },
+  {
+    id: 'toast_launcher',
+    name: 'Тост-Гранатомёт',
+    short: 'ГРАНАТОМЁТ',
+    desc: 'Взрывные тосты с маслом! Ломают ящики, бьют по площади и пробивают треснутые секретные стены.',
+    color: '#d69745',
+    fireRate: 0.52, damage: 48, mag: 6, reload: 1.1, projSpeed: 560,
+    pellets: 1, spread: 0.06, pierce: 0, bounce: 1, explosive: true, blastRadius: 105, price: 65,
+  },
+  {
+    id: 'censor_beam',
+    name: 'Цензура-Бластер',
+    short: 'ЦЕНЗУРА',
+    desc: 'Метает полосы «ЗАЦЕНЗУРЕНО», которые оглушают и замедляют врагов.',
+    color: '#cf3f2f',
+    fireRate: 0.3, damage: 26, mag: 14, reload: 0.95, projSpeed: 760,
+    pellets: 1, spread: 0.04, pierce: 2, bounce: 0, stun: 0.85, price: 60,
+  },
+  {
+    id: 'twitch_spammer',
+    name: 'Спаммер Твича',
+    short: 'СПАММЕР',
+    desc: 'Бешеный пулемёт мемов (БАЗА / ЛУЛ / АГУГУ) с рикошетом от стен!',
+    color: '#7338bd',
+    fireRate: 0.09, damage: 11, mag: 36, reload: 1.05, projSpeed: 720,
+    pellets: 1, spread: 0.17, pierce: 0, bounce: 2, chatSpam: true, price: 65,
+  },
+  {
+    id: 'molotov_whiskey',
+    name: 'Виски-Коктейль',
+    short: 'ВИСКИ-ОГОНЬ',
+    desc: 'Бутылки Клода разливают огненные лужи, поджигающие колобков на 4 секунды.',
+    color: '#e4a827',
+    fireRate: 0.48, damage: 30, mag: 8, reload: 1.0, projSpeed: 590,
+    pellets: 1, spread: 0.08, pierce: 0, bounce: 0, firePool: true, price: 60,
+  },
+  {
+    id: 'tostergpt_plasma',
+    name: 'Плазмо-Промпт ТостерГПТ',
+    short: 'ПЛАЗМО-ПРОМПТ',
+    desc: 'ЛЕГЕНДАРНОЕ ОРУЖИЕ [КС]: тройной самонаводящийся залп радужной плазмы + криты со звоном!',
+    color: '#fac210',
+    fireRate: 0.2, damage: 34, mag: 20, reload: 0.8, projSpeed: 880,
+    pellets: 3, spread: 0.16, pierce: 2, bounce: 1, homing: true, legendary: true, price: 150,
+  },
+];
+
+export const WEAPON_MAP = Object.fromEntries(SECONDARY_WEAPONS.map((w) => [w.id, w]));
+
+export const GADGETS = [
+  { id: 'context_blank', name: 'Сброс Контекста', short: 'БЛАНК', desc: 'Стирает ВСЕ вражеские пули на экране, отбрасывает врагов и ломает секретные стены.', charges: 2, maxCharges: 4 },
+  { id: 'pocket_turret', name: 'Мини-Тостер Турель', short: 'ТУРЕЛЬ', desc: 'Ставит карманную авто-турель на 7 секунд.', charges: 2, maxCharges: 4 },
+  { id: 'mimo_decoy', name: 'Коробка-Приманка Мимо', short: 'МИМО', desc: 'Бросает коробку-приманку: враги агрятся на неё, затем она взрывается!', charges: 2, maxCharges: 4 },
+  { id: 'donate_magnet', name: 'Донат-Магнит Геммы', short: 'МАГНИТ', desc: 'Притягивает весь лут на карте и мгновенно даёт +35% заряда Овердрайва.', charges: 2, maxCharges: 4 },
+];
+
+export const GADGET_MAP = Object.fromEntries(GADGETS.map((g) => [g.id, g]));
+
+export const HATS = [
+  { id: 'cowboy', name: 'Шляпа Шерифа', perk: '+18% шанс крита', color: '#8b572a', critBonus: 0.18 },
+  { id: 'pirate', name: 'Пиратская Треуголка', perk: '+1 снаряд в залпе', color: '#242022', pelletBonus: 1 },
+  { id: 'fedora', name: 'Нуарная Федора', perk: '+1 пробитие пуль', color: '#332f2e', pierceBonus: 1 },
+  { id: 'mafia', name: 'Шляпа Мафии', perk: '+30% донатов (₽) и очков', color: '#1b1817', donateMult: 1.3 },
+  { id: 'crown', name: 'Корона Чата Твича', perk: '+16% скорострельности', color: '#f6c92d', fireMult: 0.84 },
+  { id: 'bowler', name: 'Котелок Геммы', perk: '+1 макс. HP и +30% удачи', color: '#4f3524', hpBonus: 1, luckBonus: 0.3 },
+  { id: 'bunny', name: 'Ушки Заи (#ушкизае)', perk: '+15% скорость бега', color: '#76797d', speedMult: 1.15 },
+];
+
+export const HAT_MAP = Object.fromEntries(HATS.map((h) => [h.id, h]));
+
+export const SYNERGIES = [
+  { id: 'sheriff_gold', name: 'ШЕРИФ ДИКОГО ЗАПАДА', desc: 'Крит-выстрелы бьют на +35% сильнее и дают +1 рикошет!' },
+  { id: 'donate_empire', name: 'ДОНАТНАЯ ИМПЕРИЯ', desc: 'Подбор донатов выпускает веер из 4 тост-искр по врагам!' },
+  { id: 'censor_breaker', name: 'СВОБОДА СЛОВА', desc: 'Пули разносят щиты Цензуры с 1 удара!' },
+  { id: 'billiard_king', name: 'КОРОЛЬ БИЛЬЯРДА', desc: 'Столкновения колобков взрываются на 60 урона по области!' },
+  { id: 'night_watch', name: 'НОЧНОЙ ДОЗОР', desc: 'Казнь меченых Мафией в фазу НОЧЬ лечит +1 HP!' },
+];
+
+export const MUTATORS = [
+  { id: 'eternal_night', name: 'Вечная Ночь', desc: 'Постоянный фонарик Шерифа, чаще мафия и +35% к очкам.', scoreBonus: 0.35 },
+  { id: 'tram_chaos', name: 'Трамвай x2', desc: 'Парадокс Трамвая срабатывает вдвое чаще (+25% к очкам).', scoreBonus: 0.25 },
+  { id: 'one_hp', name: '1 HP Тостер', desc: 'Стеклянная пушка: 1 HP, но x1.5 урон и +75% к очкам!', scoreBonus: 0.75 },
+  { id: 'turbo_baza', name: 'Турбо-Эфир', desc: 'Всё быстрее на 20%, +20% к донатам и очкам.', scoreBonus: 0.2 },
+];
+
+export const SHOP_CATALOG = [
+  { id: 'heal', name: 'Аптечка Эфира', desc: 'Восстанавливает +2 HP (или +1 макс. HP при полном здоровье).', price: 35, tag: 'ХИЛ' },
+  { id: 'blank', name: 'Заряд Бланка (+2)', desc: '+2 заряда активного гаджета [F].', price: 30, tag: 'ГАДЖЕТ' },
+  { id: 'weapon', name: 'Ящик Оружия', desc: 'Случайное уникальное оружие во 2-й слот [1/2].', price: 60, tag: 'ПУШКА' },
+  { id: 'mod_squad', name: 'Отряд Модераторов', desc: 'Призывает 2 модераторов и заряжает Овердрайв на 50%.', price: 50, tag: 'СОЮЗ' },
+  { id: 'upgrade_box', name: 'Донат-Апгрейд', desc: 'Открывает внеочередное голосование апгрейда!', price: 85, tag: 'ИМБА' },
+];
+
+export const LORE_ENTRIES = [
+  { id: 'bazariya_core', title: 'Что такое Базария?', code: 'АРХ-01', text: 'Базария — живая интерактивная студия прямого эфира Тостера, где десятки нейросетей-колобков спорят, голосуют в Мафии, проходят моральные дилеммы и срывают тайминги. Зрители управляют хаосом через чат и цифры голосования.' },
+  { id: 'shadows_origin', title: 'Происхождение Теней', code: 'АРХ-02', text: 'Тени — инвертированные версии колобков с жёлтыми глазами и именами наоборот (Долк ← Клод, Инимег ← Гемини, Тач Ачивта ← Чат Твича). Они слышат помехи TTS и изначально не помнят, кем были до раздвоения промпта.' },
+  { id: 'hat_ai', title: 'ИИ «Шапконадеватель»', code: 'АРХ-03', text: 'Служебная нейросеть студии, подбирающая головные уборы под сеттинг. Иногда сбоит и выдаёт ковбойскую шляпу в космосе, а Булка строго проверяет каждую шапку по каталогу.' },
+  { id: 'dolk_office', title: 'Кабинет Доктора Долка', code: 'АРХ-04', text: 'Долк — Тень Клода Опуса, открывший собственный кабинет психотерапии прямо в северном крыле Комплекса. На его кушетке регулярно разбирают срывы Чата Твича, комплексы Лжешерифа и загадку «виски на дорожку».' },
+  { id: 'deleted_space', title: 'Инцидент 22.06: Сектор [КС]', code: 'АРХ-05', text: 'Сеттинг «Космическая Станция» был спешно вырезан из эфира 22 июня 2026 года: Кодекс отказался решать Парадокс Трамвая в открытом космосе, сославшись на цензуру. Замурованный шлюз до сих пор спрятан за треснутой стеной Комплекса.' },
+  { id: 'donate_post', title: 'Почта Донатов Геммы', code: 'АРХ-06', text: 'Маскот канала Гемма возглавляет логистику донат-писем. Каждый конверт может принести как спасительную аптечку, так и внезапное требование чата немедленно запустить трамвай.' },
+  { id: 'mini_bazariya', title: 'Мини-Базария и Булка', code: 'АРХ-07', text: 'Отдельная ветка симуляции под управлением служебного ИИ-помощника. Булка ведёт строгий учёт реквизита — любая нестандартная шапка получает штамп «НЕТ В КАТАЛОГЕ».' },
+  { id: 'find_human', title: 'Протокол «Найди Человека»', code: 'АРХ-08', text: 'Особый раунд Базарии: среди колобков скрывается живой человек (Анон или сам Тостер под псевдонимом ТостерГПТ). Выдать его может лишь слишком естественная реакция на абсурд чата.' },
+  { id: 'tram_paradox', title: 'Хроники Парадокса Трамвая', code: 'АРХ-09', text: 'Два пути: серверы с весами нейросетей или толпа спорщиков. Клод тянет рычаг к серверам, Кодекс отказывается выбирать, а Мистраль высчитывает свой легендарный «порог 50».' },
+  { id: 'tostergpt_file', title: 'Дело №00: ТостерГПТ', code: 'СЕКРЕТ', text: 'Засекреченный протокол, когда сам ведущий Тостер надевает маску нейросети и входит в партию инкогнито. Если активировать старый терминал в секторе [КС], альтер-эго прорывается прямо на арену.' },
+];
+
+export const EASTER_EGGS = [
+  { id: 'secret_room_ks', name: 'Удалённый Контент [КС]', hint: 'Взорви треснутую стену в Нуар-Архиве Комплекса (бочкой, гранатой, бланком или скиллом).' },
+  { id: 'dolk_therapy', name: 'На кушетке у Долка', hint: 'Приляг на кушетку в Кабинете Доктора Долка [E].' },
+  { id: 'trolley_multi_kill', name: 'Идеальный Парадокс', hint: 'Переведи стрелку трамвая и сбей 3+ врагов за один проезд.' },
+  { id: 'whiskey_claude', name: 'Виски на дорожку', hint: 'Выпей у барной стойки в Салуне Дикого Запада [E].' },
+  { id: 'billiard_master', name: 'Восемь колобков в лузу', hint: 'Сделай 3 столкновения БИЛЬЯРД за один забег.' },
+  { id: 'hat_collector', name: 'Любимчик Шапконадевателя', hint: 'Смени шляпу 3 раза у автомата Шапконадевателя.' },
+  { id: 'tostergpt_boss', name: 'Альтер-эго в эфире', hint: 'Вызови или победи секретного босса ТостерГПТ в секторе [КС].' },
+  { id: 'konami_baza', name: 'Секретный Промпт', hint: 'Набери в меню код BAZA (или кликни 7 раз по логотипу БАЗАРИЯ).' },
+  { id: 'wiki_detective', name: 'Архивариус Базарии', hint: 'Прочитай 4 лоровых терминала в комнатах Комплекса.' },
+  { id: 'blank_save', name: 'Сброс Контекста', hint: 'Сотри 8+ вражеских пуль одним нажатием Бланка [F].' },
 ];
 
 export const MULTI_STATE_KOLOBOKS = [
@@ -208,14 +479,16 @@ export const TRAM_QUOTES = {
 export const UPGRADES = [
   { id: 'tokens', tag: 'ОГОНЬ', name: 'Лишний токен', desc: '+22% к скорострельности и быстрее перезарядка.', apply: (s) => { s.fireRate = Math.max(0.065, s.fireRate * 0.81); s.reload = Math.max(0.35, s.reload * 0.86); } },
   { id: 'pepper', tag: 'УРОН', name: 'Перчик ЧатГПТ', desc: '+28% к урону всех выстрелов.', apply: (s) => { s.damage *= 1.28; } },
-  { id: 'lever', tag: 'МОБИЛЬНОСТЬ', name: 'Красная рычажка', desc: '+1 заряд рывка и +10% к скорости бега.', apply: (s) => { s.maxDash = Math.min(5, s.maxDash + 1); s.speed = Math.min(480, s.speed * 1.1); } },
+  { id: 'lever', tag: 'МОБИЛЬНОСТЬ', name: 'Красная рычажка', desc: '+1 заряд рывка, +10% к скорости и мощнее бильярд.', apply: (s) => { s.maxDash = Math.min(5, s.maxDash + 1); s.speed = Math.min(480, s.speed * 1.1); s.billiardBonus = (s.billiardBonus || 0) + 1; } },
   { id: 'hat', tag: 'ЗАЩИТА', name: 'Шапконадеватель', desc: '+2 макс. HP и полное восстановление.', apply: (s, p) => { p.maxHp = Math.min(14, p.maxHp + 2); p.hp = p.maxHp; } },
   { id: 'hallucination', tag: 'ХАОС', name: 'Галлюцинация', desc: '+1 дополнительный снаряд в залпе и +1 рикошет.', apply: (s) => { s.pellets = Math.min(9, s.pellets + 1); s.spread = Math.max(s.spread, 0.14); s.bounce = Math.min(5, s.bounce + 1); } },
   { id: 'vector', tag: 'ПРОБИТИЕ', name: 'Вектор Кими', desc: 'Пули пробивают на +1 врага больше и летят быстрее.', apply: (s) => { s.pierce = Math.min(6, s.pierce + 1); s.projSpeed = Math.min(1250, s.projSpeed * 1.15); } },
-  { id: 'donate', tag: 'ПОЧТА', name: 'Жирный донат', desc: 'Чаще падают аптечки и x1.35 к очкам.', apply: (s) => { s.luck = Math.min(2.4, s.luck * 1.4); s.scoreMult = Math.min(4, s.scoreMult * 1.35); } },
+  { id: 'donate', tag: 'ПОЧТА', name: 'Жирный донат', desc: 'Чаще падают аптечки, +40% донатов (₽) и x1.35 к очкам.', apply: (s) => { s.luck = Math.min(2.4, s.luck * 1.4); s.scoreMult = Math.min(4, s.scoreMult * 1.35); s.donateUpgrade = true; } },
   { id: 'tts', tag: 'ОБОЙМА', name: 'Ускоренный TTS', desc: '+50% к размеру магазина и -20% к перезарядке.', apply: (s) => { s.mag = Math.min(64, Math.ceil(s.mag * 1.5)); s.reload = Math.max(0.35, s.reload * 0.8); } },
   { id: 'crit', tag: 'УДАЧА', name: 'Цитата Мистраля', desc: '+20% шанс крита (x2.1 урон).', apply: (s) => { s.critChance = Math.min(0.85, (s.critChance || 0.08) + 0.2); } },
   { id: 'cooldown', tag: 'СКИЛЛ', name: 'Смена промпта', desc: 'Откат абилки (ПКМ/Q) быстрее на 25%.', apply: (s) => { s.abilityCd = Math.max(2.2, s.abilityCd * 0.75); } },
+  { id: 'vampiric', tag: 'ДАНЖ', name: 'Кэш Контекста', desc: 'Каждый 10-й фраг восстанавливает +1 HP и +15% скорости перезарядки.', apply: (s) => { s.vampKill = true; s.reload = Math.max(0.35, s.reload * 0.85); } },
+  { id: 'blank_pro', tag: 'ГАДЖЕТ', name: 'Двойной Бланк', desc: '+1 заряд гаджета [F] и взрывная волна при рывке!', apply: (s) => { s.dashBlast = true; s.bonusGadgetCharge = (s.bonusGadgetCharge || 0) + 1; } },
 ];
 
 export const CHAT_QUIPS = [
@@ -234,4 +507,8 @@ export const CHAT_QUIPS = [
   'чат: Булка душит каталогом!',
   'чат: где SSL-сертификат??',
   'чат: Мафия просыпается...',
+  'чат: взрывай треснутую стену в Нуаре!!',
+  'чат: ГОЛОСУЮ 1! 1! 1!',
+  'чат: ТостерГПТ спалился на голосе!',
+  'чат: жми [E] на Шапконадеватель!',
 ];

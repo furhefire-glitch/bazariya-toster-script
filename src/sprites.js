@@ -189,11 +189,31 @@ export function drawCharacter(ctx, charOrId, x, y, radius, opts = {}) {
   const facingLeft = Math.cos(aim) < -0.1;
 
   // Special hero / boss cutouts
-  if (ch.id === 'toster') {
+  if (ch.id === 'toster' || ch.id === 'tostergpt') {
+    if (ch.id === 'tostergpt' && !opts.portrait) {
+      ctx.save();
+      ctx.strokeStyle = '#fffdf5';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let i = 0; i < 12; i++) {
+        const a = t * 2.4 + (i * Math.PI * 2) / 12;
+        ctx.moveTo(Math.cos(a) * radius * 1.04, Math.sin(a) * radius * 1.04);
+        ctx.lineTo(Math.cos(a) * radius * (1.36 + 0.14 * Math.sin(t * 16 + i)), Math.sin(a) * radius * (1.36 + 0.14 * Math.sin(t * 16 + i)));
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
     const used = drawAssetSprite(ctx, assets.toster, 0, -radius * 0.08, radius * 2.55, {
-      flipX: facingLeft, sx, sy, rot: opts.tilt || 0, hitFlash,
+      flipX: facingLeft, sx, sy, rot: opts.tilt || 0, hitFlash: ch.id === 'tostergpt' ? Math.max(hitFlash, Math.sin(t * 18) > 0.72 ? 0.55 : 0) : hitFlash,
     });
     if (!used) drawProceduralToaster(ctx, radius, sx, sy, hitFlash, facingLeft, t);
+    if (ch.id === 'tostergpt') {
+      ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INK; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.ellipse(-radius * 0.25, -radius * 0.02, radius * 0.17, radius * 0.2, 0, 0, Math.PI * 2);
+      ctx.ellipse(radius * 0.25, -radius * 0.02, radius * 0.17, radius * 0.2, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    }
+    if (hat && hat !== 'none' && !opts.portrait) drawHat(ctx, hat, radius * 0.96);
     ctx.restore();
     return;
   }
@@ -206,6 +226,7 @@ export function drawCharacter(ctx, charOrId, x, y, radius, opts = {}) {
       drawKolobokBody(ctx, { id: 'gemma', colors: ['#f2dfca', '#dcc0a4'], accent: OCHRE, face: 'calm', female: true }, radius, sx, sy, hitFlash, ht, t, aim, emo);
       drawHat(ctx, 'bowler', radius);
     }
+    if (hat && hat !== 'none' && !opts.portrait) drawHat(ctx, hat, radius * 0.94);
     ctx.restore();
     return;
   }
@@ -675,6 +696,17 @@ export function drawHat(ctx, hat, r) {
       ctx.lineTo(0, y - r * 0.52); ctx.lineTo(r * 0.25, y - r * 0.1); ctx.lineTo(r * 0.62, y - r * 0.38); ctx.lineTo(r * 0.56, y + r * 0.12);
       ctx.closePath(); ctx.fill(); ctx.stroke();
       break;
+    case 'bunny':
+      for (const side of [-1, 1]) {
+        ctx.save();
+        ctx.rotate(side * 0.2);
+        ctx.fillStyle = '#76797d';
+        ctx.beginPath(); ctx.ellipse(side * r * 0.28, y - r * 0.28, r * 0.18, r * 0.44, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#d9b5b2';
+        ctx.beginPath(); ctx.ellipse(side * r * 0.28, y - r * 0.28, r * 0.08, r * 0.26, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      break;
   }
   ctx.restore();
 }
@@ -745,6 +777,70 @@ export function drawSpeechBubble(ctx, text, x, y, alpha = 1, isRed = false, maxW
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(text, cx, by + h / 2 + 0.5, tw);
   ctx.restore();
+}
+
+export function drawComplexBlueprint(canvas, assets = {}) {
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const w = canvas.width, h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = '#241b15';
+  ctx.fillRect(0, 0, w, h);
+  // Subtle blueprint grid
+  ctx.strokeStyle = 'rgba(239,230,208,0.08)';
+  ctx.lineWidth = 1;
+  for (let gx = 0; gx < w; gx += 18) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+  for (let gy = 0; gy < h; gy += 18) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+
+  const layout = [
+    [0, 0, 'ФТ', 'ТАВЕРНА', 'mapTavern', '#966538'],
+    [1, 0, 'ДД', 'ДОЛК', 'floor', '#7b3e37'],
+    [2, 0, 'НД', 'НУАР', 'mapNoir', '#4e4844'],
+    [3, 0, 'КС', 'СЕКРЕТ', 'mapSpace', '#436c96', true],
+    [0, 1, 'ДЗ', 'САЛУН', 'mapWest', '#c99748'],
+    [1, 1, 'ХАБ', 'ПОЧТА ₽', 'floor', '#4c8c7f'],
+    [2, 1, 'ПК', 'ПАЛУБА', 'mapPirate', '#39737d'],
+    [0, 2, 'СМ', 'СКЛАД', 'floor', '#6a5d4c'],
+    [1, 2, 'ТП', 'ТРАМВАЙ', 'floor', '#b56e28'],
+    [2, 2, 'БОСС', 'ТЕНИ', 'mapNoir', '#cf3f2f'],
+  ];
+  const padX = 14, padY = 12, gap = 8;
+  const rw = (w - padX * 2 - gap * 3) / 4;
+  const rh = (h - padY * 2 - gap * 2) / 3;
+
+  // Connections
+  ctx.strokeStyle = CREAM; ctx.lineWidth = 3;
+  const cx = (c) => padX + c * (rw + gap) + rw / 2;
+  const cy = (r) => padY + r * (rh + gap) + rh / 2;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) {
+    ctx.beginPath(); ctx.moveTo(cx(c), cy(r)); ctx.lineTo(cx(c + 1), cy(r)); ctx.stroke();
+  }
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) {
+    ctx.beginPath(); ctx.moveTo(cx(c), cy(r)); ctx.lineTo(cx(c), cy(r + 1)); ctx.stroke();
+  }
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = OCHRE;
+  ctx.beginPath(); ctx.moveTo(cx(2), cy(0)); ctx.lineTo(cx(3), cy(0)); ctx.stroke();
+  ctx.setLineDash([]);
+
+  for (const [c, r, code, label, imgKey, col, secret] of layout) {
+    const x = padX + c * (rw + gap), y = padY + r * (rh + gap);
+    ctx.save();
+    ctx.beginPath(); ctx.roundRect(x, y, rw, rh, 5); ctx.clip();
+    const img = assets[imgKey];
+    if (img?.complete && img.naturalWidth > 0) ctx.drawImage(img, x, y, rw, rh);
+    ctx.fillStyle = secret ? 'rgba(67,108,150,0.68)' : 'rgba(22,18,16,0.48)';
+    ctx.fillRect(x, y, rw, rh);
+    ctx.restore();
+    ctx.strokeStyle = secret ? OCHRE : col;
+    ctx.lineWidth = secret ? 2.5 : 3;
+    if (secret) ctx.setLineDash([5, 3]);
+    ctx.beginPath(); ctx.roundRect(x, y, rw, rh, 5); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = CREAM; ctx.font = `900 ${Math.round(11 * h / 225)}px ${MONO_FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(code, x + rw / 2, y + rh / 2 - 6 * (h / 225));
+    ctx.font = `800 ${Math.round(8 * h / 225)}px ${MONO_FONT}`; ctx.fillStyle = secret ? OCHRE : '#fff8e8';
+    ctx.fillText(label, x + rw / 2, y + rh / 2 + 8 * (h / 225));
+  }
 }
 
 export function drawPortraitToCanvas(canvas, charOrId, assets = {}) {

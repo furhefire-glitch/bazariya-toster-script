@@ -216,6 +216,42 @@ class SoundEngine {
     if (!this._ready()) return;
     this._tone('triangle', 600, 400, 0.04, 0.12);
   }
+
+  explosion() {
+    if (!this._ready()) return;
+    this._noise(0.32, 420, 0.45, 0.55);
+    this._tone('sawtooth', 140, 34, 0.3, 0.34);
+  }
+
+  doorSlam() {
+    if (!this._ready()) return;
+    this._noise(0.14, 340, 0.34, 0.8);
+    this._tone('square', 120, 58, 0.12, 0.22);
+  }
+
+  chest() {
+    if (!this._ready()) return;
+    this._tone('triangle', 523, 659, 0.1, 0.22);
+    this._tone('triangle', 659, 784, 0.12, 0.22, 0.08);
+    this._tone('sine', 1046, 1318, 0.2, 0.22, 0.16);
+  }
+
+  loreUnlock() {
+    if (!this._ready()) return;
+    this._tone('sine', 587, 880, 0.12, 0.2);
+    this._tone('sine', 880, 1175, 0.22, 0.2, 0.1);
+  }
+
+  swap() {
+    if (!this._ready()) return;
+    this._tone('triangle', 420, 740, 0.05, 0.14);
+  }
+
+  blank() {
+    if (!this._ready()) return;
+    this._noise(0.28, 2200, 0.36, 0.45);
+    this._tone('sine', 960, 180, 0.24, 0.25);
+  }
 }
 
 export const sfx = new SoundEngine();
